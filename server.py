@@ -622,10 +622,11 @@ def render(p, t, n=N):
     if e == "paint":
         return (p["bulbs"] or [c0] * n)[:n]
     others = cs[1:] or cs  # sparkle and comet-head colors
+    wave_colors = cs if len(cs) > 1 else [c0, [0, 0, 0]]  # one-color waves move the selected color against off
     if e == "smoothwave":  # the colors in order flow down the strip, each fading into the next
-        return [cycle(cs, (t * sp * 1.2 - i * amt * 0.38) / len(cs)) for i in range(n)]
+        return [cycle(wave_colors, (t * sp * 1.2 - i * amt * 0.38) / len(wave_colors)) for i in range(n)]
     if e == "wave":  # same, but holds each color then switches fast
-        return [cycle(cs, (t * sp * 3 - i * amt * 0.38) / len(cs), lambda v: v * v * (3 - 2 * v)) for i in range(n)]
+        return [cycle(wave_colors, (t * sp * 3 - i * amt * 0.38) / len(wave_colors), lambda v: v * v * (3 - 2 * v)) for i in range(n)]
     if e == "chase":
         shift, block = ticked(t, sp * 6), max(1, int(1 + amt * 6))
         return [cs[((i + shift) // block) % len(cs)] for i in range(n)]

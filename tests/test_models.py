@@ -187,6 +187,14 @@ class ModelChecks(unittest.TestCase):
                 self.assertEqual(raw[5], n)
                 self.assertEqual(len(raw), 7 + 3 * n)
 
+    def test_wave_effects_move_a_single_color_across_dark_background(self):
+        for effect in ("wave", "smoothwave"):
+            settings = dict(app.DEFAULT, effect=effect, colors=[[255, 200, 80]], speed=1, amount=.5)
+            first = app.render(settings, 0, 48)
+            later = app.render(settings, .1, 48)
+            self.assertGreater(len({tuple(c) for c in first}), 1, effect)
+            self.assertNotEqual(first, later, effect)
+
     def test_paint_animation_and_prompt_use_count(self):
         answer = dict(say="Done", actions=[dict(type="paint", target="H619A", indices=[19], color=[1, 2, 3])])
         app.apply_answer(answer, ["H619A"])
